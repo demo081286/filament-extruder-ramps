@@ -10,6 +10,7 @@
 //     i T0-kontakten. RAMPS har 4,7k pull-up.
 //   * Varmeelement: 12 V 50 W på D10 (hotend-utgangen).
 //   * Ekstruderskrue-motor på E0-sokkelen, spole-motor på E1-sokkelen.
+//   * Dyse 3,0 mm: strengen trekkes (strekkes) ned til 1,75 mm av spolen.
 // =====================================================================
 #pragma once
 #include "pins_ramps14.h"
@@ -45,6 +46,14 @@
 
 // Hold motorstrøm på når motoren står stille (1) eller slå av driver (0)
 #define HOLD_MOTORS_WHEN_STOPPED 0
+
+// ---------------------------------------------------------------------
+//  Dyse
+// ---------------------------------------------------------------------
+// Diameter på dysehullet. Brukes til å vise strekkforholdet på displayet
+// (hvor mye fortere spolen trekker enn plasten kommer ut av dysen).
+// Selve hastighetsberegningen bruker massebalanse og virker for alle dyser.
+#define NOZZLE_DIA  3.0   // mm
 
 // ---------------------------------------------------------------------
 //  Termistor

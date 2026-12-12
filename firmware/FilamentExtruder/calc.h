@@ -59,6 +59,12 @@ inline float correctedManualSpeed(float v, float measured, float target, float t
   return v * (1.0f + trimPct / 100.0f) * (measured * measured) / (target * target);
 }
 
+// Strekkforhold (draw-down): hastighet på spolen / hastighet ut av dysen.
+// > 1 betyr at strengen strekkes ned (ønsket), < 1 at den må svelle opp.
+inline float drawRatio(float nozzle, float target) {
+  return (target > 0.0f) ? (nozzle * nozzle) / (target * target) : 0.0f;
+}
+
 inline float clampf(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 
 }  // namespace calc

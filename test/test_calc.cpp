@@ -65,6 +65,10 @@ int main() {
   float vm = correctedManualSpeed(1.0f, 1.85f, 1.75f, 0);
   NEAR(1.0 * area(1.85f) / vm, area(1.75f), 1e-4);
 
+  // Strekkforhold 3,0 mm dyse -> 1,75 mm
+  NEAR(drawRatio(3.0f, 1.75f), 2.9388, 1e-3);
+  NEAR(drawRatio(1.2f, 1.75f), 0.4702, 1e-3);
+
   if (failures) {
     std::printf("%d test(er) feilet\n", failures);
     return 1;

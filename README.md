@@ -13,6 +13,7 @@ Den kjører på samme maskinvare som de første RepRap-skriverne (Prusa i3, Mini
 | Temperatur | 100k NTC-termistor (beta 3950) i **T0** |
 | Motor 1 | Ekstruderskrue (mating) på **E0** |
 | Motor 2 | Spole/opptrekk på **E1** |
+| Dyse | **3,0 mm**. Strengen strekkes ned til 1,75 mm av spolen (`NOZZLE_DIA`) |
 
 > **Antagelser:** Du skrev "ATMEGA 2600". Det er nesten helt sikkert en Mega **2560**. "Potmeteret" på displayet er en roterende enkoder med trykk-knapp. Termistoren er antatt å være en vanlig 100k/3950. Alt dette kan endres i [`config.h`](firmware/FilamentExtruder/config.h).
 
@@ -67,7 +68,7 @@ RAMPS 1.4
 T 215/220°C Pwr 45%      temperatur nå/mål og varmeeffekt
 Skrue  10.0 o/min        ekstruderskruens turtall
 Spole  2.60 o/min        spolens turtall
- 0.83m/min     KJORER    linjehastighet og modus (veksler med trim og lengde)
+ 0.83m/min     KJORER    linjehastighet og modus (veksler med trim/lengde og dyse/strekkforhold)
 ```
 
 - **Drei** knappen for å trimme spolehastigheten (+ gir tynnere filament, - gir tykkere).
@@ -128,7 +129,9 @@ Når du legger inn målt diameter `d`:
 
 ## Tips om prosessen
 
-- **Dysen på 1,2 mm er mindre enn 1,75 mm.** Strengen kan da ikke strekkes ned til riktig mål. Den må komme ut og "svelle" (die swell), og spolen må trekke *saktere* enn plasten kommer ut. Det fungerer, men gir mer variasjon. De fleste hjemmeekstrudere bruker en større dyse, rundt 2,5–3 mm, og *trekker* strengen ned til 1,75 mm. Det gir jevnere diameter.
+- **Dysen er 3,0 mm, og strengen strekkes ned til 1,75 mm.** Spolen trekker da omtrent (3,0 / 1,75)² ≈ **2,9 ganger** fortere enn plasten kommer ut av dysen. Displayet viser dette som "Strekk x2.94". Strekkingen gir jevnere diameter enn en liten dyse, fordi små variasjoner i trykk jevnes ut over lengden.
+- Hold strekkforholdet mellom cirka 2 og 4. Er det for høyt, blir strengen ustabil og kan ryke. Er det for lavt, ligner det på å ekstrudere direkte i ferdig mål.
+- Ha en kort, jevn luftstrekning (ca. 5–15 cm) fra dysen til kjølingen. Det er her strekkingen skjer. Holder du lengden og temperaturen stabil, blir diameteren stabil.
 - Uten egen trekkenhet med valser er det spolen selv som trekker. Da blir lagene ujevne uten en føring som legger filamentet fram og tilbake. Oppbyggingskompensasjonen er en tilnærming, så bruk trim og *Malt diam.* underveis.
 - Kjøl strengen jevnt, med vannbad eller vifte, før den når spolen.
 

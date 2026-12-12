@@ -169,9 +169,13 @@ static void drawStatus() {
   uint32_t now = millis();
   if ((int32_t)(flashUntil - now) > 0) {
     putLine(3, flashMsg);
-  } else if ((int32_t)(trimShownUntil - now) > 0 || (now / 3000) % 2) {
+  } else if ((int32_t)(trimShownUntil - now) > 0 || (now / 3000) % 3 == 1) {
     snprintf(l, sizeof l, "Trim%c%s%% L%sm", S.trimPct < 0 ? '-' : '+',
              fmt(a, fabsf(S.trimPct), 4, 1), fmt(b, production::woundLengthM(), 6, 1));
+    putLine(3, l);
+  } else if ((now / 3000) % 3 == 2) {
+    snprintf(l, sizeof l, "Dyse%s Strekk x%s", fmt(a, NOZZLE_DIA, 3, 1),
+             fmt(b, calc::drawRatio(NOZZLE_DIA, S.targetDia), 4, 2));
     putLine(3, l);
   } else {
     snprintf(l, sizeof l, "%sm/min %8s", fmt(a, production::lineSpeedMpm(), 5, 2),
